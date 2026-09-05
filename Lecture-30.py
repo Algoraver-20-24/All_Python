@@ -101,3 +101,81 @@ print(marks[-6])
 print(marks[1:5])
 
 print(marks[1:7:3])
+
+
+# * equality comparison opeartor 
+## == is checking equality, not simply checking whether the types are identical. 
+# Numeric types have special equality rules that allow int and float values representing the same number to compare equal.
+
+
+a = [1,2,3]
+b= a
+c=[1,2,3]
+d= list(a)
+e = a[:]
+
+print(a==b)
+print(c==a)
+print(d==a)
+print(e==a)
+
+
+
+a[0] = 100 
+print(a==b)
+print(c==a)
+print(d==a)
+print(e==a)
+
+# but similar thing is not possible for the immutable data structures like string and int.
+#* Interning means Python may store certain immutable values once and reuse the same object whenever the same value is needed.
+print(id(a))
+print(id(b))
+
+print(a is b)
+print( e is a )
+
+ent = [ 1,2,4]
+ent.append([10,20])
+print(ent)
+ent.extend([30,40])
+print(ent)
+
+#* actually new memory location is created
+s= "hello world"
+print(id(s))
+s+= "welcome back"
+print(id(s))  
+
+
+# 1. f-string  #* ( formatted string literal. )
+
+# An f-string is a convenient way to put variables or expressions inside a string.
+
+
+name = "Anurag"
+age = 22
+
+print(f"My name is {name} and I am {age} years old.")
+
+
+
+# 3. split()
+
+# split() is used to break a string into smaller pieces and return them as a list.
+
+
+text = "I love Python"
+
+result = text.split()
+
+print(result)
+
+
+
+# 4. join()
+
+# join() does almost the opposite of split().
+words = ["I", "love", "Python"]
+
+print(",".join(words))
