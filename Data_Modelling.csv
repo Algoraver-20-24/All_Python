@@ -1,0 +1,56 @@
+ORIGINAL_DATA													
+													
+	order_id	order_date	customer_id	customer_name	gender	age	product_id	name	cost_price	category	sales		
+	1	February 1, 2026	cust-001	Ankit Bansal	Male	18	prod-001	notebook	100	stationary	120		
+	2	February 1, 2026	cust-002	Adaa Sharma	Female	20	prod-002	mobile	20000	electronics	25000		
+	3	February 1, 2026	cust-003	Rahul Singh	Male	31	prod-001	notebook	100	stationary	150		
+	4	February 1, 2026	cust-001	Ankit Bansal	Male	18	prod-003	laptop	50000	electronics	60000		
+	5	February 2, 2026	cust-004	Mudit Bansal	Male	21	prod-001	notebook	100	stationary	140		
+	6	February 2, 2026	cust-002	Adaa Sharma	Female	20	prod-004	pencil	30	stationary	40		
+	6	February 2, 2026	cust-002	Adaa Sharma	Female	20	prod-003	laptop	50000	electronics	60500		
+													
+													
+													
+													
+													
+   OLTP ( 3 NF MODEL )													
+					Foreign Keys								
+			order_id	order_date	Customer_key	Product_key	sales						
+			1	February 1, 2026	1	1	120						
+			2	February 1, 2026	2	2	25000						
+			3	February 1, 2026	3	1	150						
+			4	February 1, 2026	1	3	60000						
+			5	February 2, 2026	4	1	140						
+			6	February 2, 2026	2	4	40						
+			6	February 2, 2026	2	3	60500						
+													
+													
+													
+		CUSTOMER						PRODUCT					
+		Customer_Key ( PK )	customer_id	customer_name	gender	age		Product_key { PK }	product_id	name	cost_price	category	
+		1	cust-001	Ankit Bansal	Male	18		1	prod-001	notebook	100	stationary	
+		2	cust-002	Adaa Sharma	Female	20		2	prod-002	mobile	20000	electronics	
+		3	cust-003	Rahul Singh	Male	31		3	prod-003	laptop	50000	electronics	
+		4	cust-001	Mudit Bansal	Male	20		4	prod-004	pencil	30	stationary	
+			  										
+													
+OLAP MODEL ( DATA MODELLING )													
+		Fact_orders		Foreign Keys									
+		order_id	order_date	Customer_key_sk	Product_key_sk	sales							
+		1	February 1, 2026	1	1	120							
+		 	February 1, 2026	2	2	25000							
+		3	February 1, 2026	3	1	150							
+		4	February 1, 2026	1	3	60000							
+		5	February 2, 2026	4	1	140							
+		6	February 2, 2026	2	4	40							
+		6	February 2, 2026	2	3	60500							
+													
+													
+													
+	Customer_Dim						Product_Dim						
+													
+	customer_SK	customer_id	customer_name	gender	age		Product_key_SK	product_id	name	cost_price	category		
+	1	cust-001	Ankit Bansal	Male	18		1	prod-001	notebook	100	stationary		
+	2	cust-002	Adaa Sharma	Female	20		2	prod-002	mobile	20000	electronics		
+	3	cust-003	Rahul Singh	Male	31		3	prod-003	laptop	50000	electronics		
+	4	cust-001	Mudit Bansal	Male	20		4	prod-004	pencil	30	stationary		
